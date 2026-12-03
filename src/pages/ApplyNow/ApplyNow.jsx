@@ -62,6 +62,8 @@ export default function ApplyNow() {
     "Certificate in Step Aerobics",
     "Certificate in Sports Massage",
     "Certificate in Personal Training",
+    "Certificate in Bodybuilding & Muscle Development",
+    "Certificate in Strength & Conditioning",
   ]
 
   const howHeardAboutOptions = ["Instagram", "Facebook", "Tiktok", "Through a friend", "Other"]
