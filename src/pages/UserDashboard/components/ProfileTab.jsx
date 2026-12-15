@@ -32,6 +32,7 @@ export default function ProfileTab({ userData }) {
 
       const response = await fetch(`${API_BASE_URL}/alumni/${userData._id}/update`, {
         method: 'PUT',
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
         body: formData,
       })
 
@@ -72,7 +73,10 @@ export default function ProfileTab({ userData }) {
     try {
       const response = await fetch(`${API_BASE_URL}/alumni/${userData._id}/update`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${localStorage.getItem('token')}`
+        },
         body: JSON.stringify({
           section: 'public',
           data: {

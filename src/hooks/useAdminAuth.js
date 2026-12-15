@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { ADMIN_AUTH_EXPIRED_EVENT } from '../utils/adminFetch';
 
 const API_BASE_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -21,6 +22,15 @@ export const useAdminAuth = () => {
       }
 
       const authData = JSON.parse(adminAuth);
+
+      if (!authData.token) {
+        // Session from before server-issued tokens; log in again to get one
+        localStorage.removeItem('adminAuth');
+        setIsAuthenticated(false);
+        setIsChecking(false);
+        return false;
+      }
+
       const now = new Date();
       const expiry = new Date(authData.expiresAt);
 
@@ -63,6 +73,7 @@ const login = async (username, password) => {
       const authData = {
         authenticated: true,
         username: data.data.username,
+        token: data.data.token,
         expiresAt: data.data.expiresAt,
         authenticatedAt: new Date().toISOString()
       };
@@ -96,6 +107,16 @@ const login = async (username, password) => {
   useEffect(() => {
     checkAuth();
   }, [checkAuth, location.pathname]);
+
+  // Server rejected the admin token (see utils/adminFetch.js)
+  useEffect(() => {
+    const handleExpired = () => {
+      setIsAuthenticated(false);
+      toast.error('Admin session expired. Please login again.', { id: 'admin-session-expired' });
+    };
+    window.addEventListener(ADMIN_AUTH_EXPIRED_EVENT, handleExpired);
+    return () => window.removeEventListener(ADMIN_AUTH_EXPIRED_EVENT, handleExpired);
+  }, []);
 
   return {
     isAuthenticated,
