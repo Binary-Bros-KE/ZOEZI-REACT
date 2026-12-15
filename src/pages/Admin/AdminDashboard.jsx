@@ -145,6 +145,22 @@ export default function AdminDashboard() {
               </div>
 
               <div className="flex items-center justify-between mt-4">
+                <span className="text-sm font-semibold text-gray-600">Acknowledged</span>
+                <span className="text-2xl font-bold" style={{ color: '#3b82f6' }}>
+                  {stats?.applications.acknowledged || 0}
+                </span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-2">
+                <div
+                  className="h-2 rounded-full"
+                  style={{
+                    width: `${stats?.applications.total > 0 ? (stats.applications.acknowledged / stats.applications.total) * 100 : 0}%`,
+                    backgroundColor: '#3b82f6'
+                  }}
+                ></div>
+              </div>
+
+              <div className="flex items-center justify-between mt-4">
                 <span className="text-sm font-semibold text-gray-600">Accepted</span>
                 <span className="text-2xl font-bold" style={{ color: '#2b8a3e' }}>
                   {stats?.applications.accepted || 0}

@@ -7,16 +7,25 @@ import "./AdminApplications.css"
 import { FaRegCheckCircle } from "react-icons/fa";
 import { IoMdCloseCircleOutline } from "react-icons/io";
 import { LuRefreshCcw } from "react-icons/lu";
+import { MdOutlineMarkEmailRead } from "react-icons/md";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 
 const API_BASE_URL = import.meta.env.VITE_SERVER_URL
+
+const defaultAcknowledgementMessage = (app) =>
+  `Thank you for applying to Nairobi Zoezi School${app?.course ? ` for the ${app.course} course` : ""}. We have received your application and it is now being processed.
+
+To secure your place, please pay the required admission deposit. Once your payment is confirmed, we will complete your admission and send you your admission number and student portal login details.
+
+If you have any questions about fees or payment options, reply to this email or call us on +254 746 139 413.`
 
 export default function AdminApplications() {
   const [applications, setApplications] = useState([])
   const [filteredApplications, setFilteredApplications] = useState([])
   const [totalApplications, setTotalApplications] = useState(0)
   const [pendingCount, setPendingCount] = useState(0)
+  const [acknowledgedCount, setAcknowledgedCount] = useState(0)
   const [acceptedCount, setAcceptedCount] = useState(0)
   const [rejectedCount, setRejectedCount] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
@@ -29,6 +38,11 @@ export default function AdminApplications() {
   const [rejectReason, setRejectReason] = useState('')
   const [deleteModalOpen, setDeleteModalOpen] = useState(false)
   const [deletingAppNumber, setDeletingAppNumber] = useState(null)
+  const [acknowledgingApp, setAcknowledgingApp] = useState(null)
+  const [ackMessage, setAckMessage] = useState('')
+  const [ackAmount, setAckAmount] = useState('')
+  const [ackPayBy, setAckPayBy] = useState('')
+  const [ackSending, setAckSending] = useState(false)
 
   // Filters
   const [filters, setFilters] = useState({
@@ -70,6 +84,7 @@ export default function AdminApplications() {
       
       // Calculate stats from all applications
       setPendingCount(allApplications.filter((a) => a.status === "pending").length)
+      setAcknowledgedCount(allApplications.filter((a) => a.status === "acknowledged").length)
       setAcceptedCount(allApplications.filter((a) => a.status === "accepted").length)
       setRejectedCount(allApplications.filter((a) => a.status === "rejected").length)
       
@@ -157,6 +172,46 @@ export default function AdminApplications() {
       })
   }
 
+  const handleAcknowledge = (app) => {
+    setAcknowledgingApp(app)
+    setAckMessage(defaultAcknowledgementMessage(app))
+    setAckAmount('')
+    setAckPayBy('')
+    setAckSending(false)
+  }
+
+  const closeAcknowledge = () => {
+    if (ackSending) return
+    setAcknowledgingApp(null)
+  }
+
+  const confirmAcknowledge = async () => {
+    if (!acknowledgingApp) return
+    if (!ackMessage.trim()) {
+      toast.error('Please enter a message for the applicant')
+      return
+    }
+
+    setAckSending(true)
+    try {
+      const res = await fetch(`${API_BASE_URL}/applications/${acknowledgingApp.applicationNumber}/acknowledge`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: ackMessage, amountDue: ackAmount, payBy: ackPayBy, adminName: 'Admin' })
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.message || 'Failed to acknowledge application')
+      toast.success(`Acknowledgement sent to ${acknowledgingApp.email}`)
+      setAcknowledgingApp(null)
+      fetchApplications()
+    } catch (err) {
+      console.error('Acknowledge error', err)
+      toast.error(err.message)
+    } finally {
+      setAckSending(false)
+    }
+  }
+
   const handleAdmit = (applicationNumber) => {
     setAcceptingAppNumber(applicationNumber)
     setAcceptModalOpen(true)
@@ -199,6 +254,7 @@ export default function AdminApplications() {
   const getStatusColor = (status) => {
     const colors = {
       pending: "#f59e0b",
+      acknowledged: "#3b82f6",
       under_review: "#3b82f6",
       shortlisted: "#10b981",
       accepted: "#065f46",
@@ -246,7 +302,7 @@ export default function AdminApplications() {
 
 
         {/* Stats Section */}
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-5 gap-4">
           <div className="stat-card">
             <span className="stat-label">Total Applications</span>
             <span className="stat-value">{totalApplications}</span>
@@ -254,6 +310,10 @@ export default function AdminApplications() {
           <div className="stat-card">
             <span className="stat-label">Pending Review</span>
             <span className="stat-value">{pendingCount}</span>
+          </div>
+          <div className="stat-card">
+            <span className="stat-label">Acknowledged</span>
+            <span className="stat-value">{acknowledgedCount}</span>
           </div>
           <div className="stat-card">
             <span className="stat-label">Accepted</span>
@@ -290,6 +350,7 @@ export default function AdminApplications() {
             >
               <option value="all">All Statuses</option>
               <option value="pending">Pending</option>
+              <option value="acknowledged">Acknowledged</option>
               <option value="accepted">Accepted</option>
               <option value="rejected">Rejected</option>
             </select>
@@ -373,14 +434,26 @@ export default function AdminApplications() {
                         >
                           <TbScanEye />
                         </button>
-                        <button
-                          className="btn-admit"
-                          onClick={() => handleAdmit(app.applicationNumber)}
-                          title="Admit Application"
-                          style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#10b981" }}
-                        >
-                          <FaRegCheckCircle />
-                        </button>
+                        {(app.status === "pending" || app.status === "acknowledged") && (
+                          <button
+                            className="btn-acknowledge"
+                            onClick={() => handleAcknowledge(app)}
+                            title={app.status === "acknowledged" ? "Resend Acknowledgement / Next Steps" : "Acknowledge & Send Next Steps"}
+                            style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#3b82f6" }}
+                          >
+                            <MdOutlineMarkEmailRead />
+                          </button>
+                        )}
+                        {app.status === "acknowledged" && (
+                          <button
+                            className="btn-admit"
+                            onClick={() => handleAdmit(app.applicationNumber)}
+                            title="Admit Application"
+                            style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#10b981" }}
+                          >
+                            <FaRegCheckCircle />
+                          </button>
+                        )}
                         <button
                           className="btn-reject"
                           onClick={() => handleReject(app.applicationNumber)}
@@ -415,6 +488,97 @@ export default function AdminApplications() {
         onClose={() => setAcceptModalOpen(false)}
         onAccepted={() => fetchApplications()}
       />
+
+      {/* Acknowledge Application Modal */}
+      {acknowledgingApp && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto">
+            {/* Header */}
+            <div className="p-6 border-b-2" style={{ borderColor: '#d4a644', backgroundColor: '#f5f5f3' }}>
+              <h2 className="text-xl font-bold" style={{ color: '#2b2520' }}>
+                📨 Acknowledge Application
+              </h2>
+              <p className="text-sm text-gray-600 mt-1">
+                {acknowledgingApp.firstName} {acknowledgingApp.lastName} · {acknowledgingApp.applicationNumber} · {acknowledgingApp.email}
+              </p>
+            </div>
+
+            {/* Content */}
+            <div className="p-6 space-y-4">
+              <p className="text-gray-600 text-sm">
+                The applicant will get an email saying their application has been received and is being processed, followed by the next steps below. Edit the message as needed.
+              </p>
+
+              <div>
+                <label className="block text-sm font-semibold mb-1" style={{ color: '#2b2520' }}>
+                  Next steps message <span style={{ color: '#d4a644' }}>*</span>
+                </label>
+                <textarea
+                  value={ackMessage}
+                  onChange={(e) => setAckMessage(e.target.value)}
+                  className="w-full px-4 py-3 border-2 rounded-lg focus:outline-none resize-y"
+                  style={{ borderColor: '#d4a644', minHeight: '200px' }}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-semibold mb-1" style={{ color: '#2b2520' }}>
+                    Amount to pay (KES) <span className="font-normal text-gray-500">optional</span>
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={ackAmount}
+                    onChange={(e) => setAckAmount(e.target.value)}
+                    placeholder="e.g. 15000"
+                    className="w-full px-4 py-2 border-2 rounded-lg focus:outline-none"
+                    style={{ borderColor: '#d4a644' }}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold mb-1" style={{ color: '#2b2520' }}>
+                    Pay by <span className="font-normal text-gray-500">optional</span>
+                  </label>
+                  <input
+                    type="date"
+                    value={ackPayBy}
+                    onChange={(e) => setAckPayBy(e.target.value)}
+                    className="w-full px-4 py-2 border-2 rounded-lg focus:outline-none"
+                    style={{ borderColor: '#d4a644' }}
+                  />
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-4">
+                <button
+                  type="button"
+                  onClick={closeAcknowledge}
+                  disabled={ackSending}
+                  className="flex-1 px-4 py-2 rounded-lg font-semibold transition-colors border-2 disabled:opacity-50"
+                  style={{
+                    borderColor: '#2b2520',
+                    color: '#2b2520',
+                    backgroundColor: 'transparent'
+                  }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={confirmAcknowledge}
+                  disabled={ackSending}
+                  className="flex-1 px-4 py-2 rounded-lg font-semibold text-white transition-colors disabled:opacity-50"
+                  style={{ backgroundColor: '#3b82f6' }}
+                >
+                  {ackSending ? 'Sending...' : 'Send to Applicant'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Rejection Confirmation Modal */}
       {rejectModalOpen && (

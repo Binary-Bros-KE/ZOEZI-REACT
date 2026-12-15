@@ -167,6 +167,11 @@
   color: #92400e;
 }
 
+.status-acknowledged {
+  background-color: #bfdbfe;
+  color: #1e40af;
+}
+
 .status-under_review {
   background-color: #bfdbfe;
   color: #1e40af;
