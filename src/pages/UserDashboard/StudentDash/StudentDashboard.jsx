@@ -6,7 +6,6 @@ import MyCourses from '../components/MyCourses'
 import StudentCourseView from '../components/StudentCourseView'
 import StudentCertifications from '../components/StudentCertifications'
 import Dashboard from '../components/Dashboard'
-import SubscriptionTab from '../components/SubscriptionTab'
 import CPDHistoryTab from '../components/CPDHistoryTab'
 
 export default function StudentDashboard() {
@@ -31,8 +30,6 @@ export default function StudentDashboard() {
         return <MyCourses userData={userData} setUserData={setUserData} refreshUserData={refreshUserData}/>
       case 'certifications':
         return <StudentCertifications userData={userData} setUserData={setUserData} refreshUserData={refreshUserData}/>
-      case 'subscription':
-        return <SubscriptionTab userData={userData} setUserData={setUserData} refreshUserData={refreshUserData}/>
       case 'cpd':
         return <CPDHistoryTab userData={userData} setUserData={setUserData} refreshUserData={refreshUserData}/>
       default:

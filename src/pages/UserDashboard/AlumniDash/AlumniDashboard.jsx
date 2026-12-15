@@ -2,7 +2,6 @@ import { useSearchParams } from 'react-router-dom'
 import DashboardLayout from '../DashboardLayout'
 import ProfileTab from '../components/ProfileTab'
 import SettingsTab from '../components/SettingsTab'
-import SubscriptionTab from '../components/SubscriptionTab'
 import MyCourses from '../components/MyCourses'
 import CPDHistoryTab from '../components/CPDHistoryTab'
 import Dashboard from '../components/Dashboard'
@@ -29,8 +28,6 @@ export default function AlumniDashboard() {
         return <MyCourses userData={userData} setUserData={setUserData} userType="alumni" refreshUserData={refreshUserData}/>
       case 'certifications':
         return <StudentCertifications userData={userData} setUserData={setUserData} userType="alumni" refreshUserData={refreshUserData}/>
-      case 'subscription':
-        return <SubscriptionTab userData={userData} setUserData={setUserData} userType="alumni" refreshUserData={refreshUserData}/>
       case 'settings':
         return <SettingsTab userData={userData} setUserData={setUserData} userType="alumni" refreshUserData={refreshUserData}/>
       case 'cpd':

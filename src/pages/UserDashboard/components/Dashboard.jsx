@@ -4,7 +4,7 @@ import {
   FaUserGraduate, FaBook, FaCalendarAlt, FaUsers, 
   FaChartLine, FaCertificate, FaClock, FaCheckCircle,
   FaExclamationTriangle, FaArrowRight, FaDownload,
-  FaStar, FaFileAlt, FaCommentDots, FaMoneyBillWave,
+  FaStar, FaFileAlt, FaCommentDots,
   FaUserCheck, FaUserTimes, FaBrain, FaCalendarCheck,
   FaGraduationCap, FaUserFriends, FaChalkboardTeacher,
   FaTasks, FaCalendarDay, FaHistory, FaAward
@@ -477,7 +477,7 @@ const Dashboard = () => {
         </div>
 
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="bg-white rounded-xl p-6 shadow-md border border-gray-200">
             <div className="flex items-center justify-between">
               <div>
@@ -488,22 +488,6 @@ const Dashboard = () => {
               </div>
               <div className="p-3 bg-emerald-100 rounded-full">
                 <FaUserGraduate className="text-emerald-600 text-xl" />
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl p-6 shadow-md border border-gray-200">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 mb-1">Subscription Status</p>
-                <p className={`text-xl font-bold ${
-                  metrics.subscription.profileActive ? 'text-green-600' : 'text-orange-600'
-                }`}>
-                  {metrics.subscription.profileActive ? 'Active' : 'Inactive'}
-                </p>
-              </div>
-              <div className="p-3 bg-blue-100 rounded-full">
-                <FaMoneyBillWave className="text-blue-600 text-xl" />
               </div>
             </div>
           </div>
@@ -587,32 +571,6 @@ const Dashboard = () => {
               <FaCheckCircle /> Status Overview
             </h2>
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
-                <div className="flex items-center gap-3">
-                  <div className={`p-2 rounded-full ${
-                    metrics.subscription.profileActive ? 'bg-green-100' : 'bg-orange-100'
-                  }`}>
-                    <FaMoneyBillWave className={
-                      metrics.subscription.profileActive ? 'text-green-600' : 'text-orange-600'
-                    } />
-                  </div>
-                  <div>
-                    <p className="font-medium">Annual Subscription</p>
-                    <p className="text-sm text-gray-600">{metrics.subscription.currentYear}</p>
-                  </div>
-                </div>
-                <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                  metrics.subscription.profileActive 
-                    ? 'bg-green-100 text-green-800'
-                    : metrics.subscription.needsRenewal
-                    ? 'bg-red-100 text-red-800'
-                    : 'bg-orange-100 text-orange-800'
-                }`}>
-                  {metrics.subscription.profileActive ? 'Active' : 
-                   metrics.subscription.needsRenewal ? 'Expired' : 'Pending'}
-                </span>
-              </div>
-
               <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
                 <div className="flex items-center gap-3">
                   <div className={`p-2 rounded-full ${

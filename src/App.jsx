@@ -21,7 +21,6 @@ import ForgotPassword from "./pages/ForgotPassword/ForgotPassword"
 
 // Admin Pages
 import AdminDashboard from "./pages/Admin/AdminDashboard";
-import AdminSubscriptions from "./pages/Admin/Finance/AdminSubscriptions";
 import AdminTutors from "./pages/Admin/Tutors/AdminTutors";
 import AdminAssignments from "./pages/Admin/Assignments/AdminAssignments";
 import AdminApplications from "./pages/Admin/Students/AdminApplications";
@@ -99,7 +98,6 @@ function App() {
         <Route path="/admin/curriculum" element={<AdminCurriculum />} />
         <Route path="/admin/alumni" element={<AdminAlumni />} />
         <Route path="/admin/details" element={<AdminDetails />} />
-        <Route path="/admin/subscriptions" element={<AdminSubscriptions />} />
         <Route path="/admin/settlements" element={<AdminFinance />} />
         <Route path="/admin/soma" element={<ElearningUsers />} />
         <Route path="/admin/trylist" element={<AdminTrylist />} />

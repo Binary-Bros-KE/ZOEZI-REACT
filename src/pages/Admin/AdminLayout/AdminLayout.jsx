@@ -1,4 +1,4 @@
-import { FaBook, FaChalkboardTeacher, FaRegCreditCard, FaUserTie } from "react-icons/fa";
+import { FaBook, FaChalkboardTeacher, FaUserTie } from "react-icons/fa";
 import { useNavigate, useLocation } from "react-router-dom"
 import { useAdminAuth } from "../../../hooks/useAdminAuth";
 import AdminAuthModal from "../components/AdminAuthModal";
@@ -27,7 +27,6 @@ export default function AdminLayout({ children }) {
     { label: "Courses", path: "/admin/courses", icon: <FaBook /> },
     { label: "Curriculum", path: "/admin/curriculum", icon: <ImBooks /> },
     { label: "Alumni", path: "/admin/alumni", icon: <LuGraduationCap /> },
-    { label: "Subscriptions", path: "/admin/subscriptions", icon: <FaRegCreditCard /> },
     { label: "Settlements", path: "/admin/settlements", icon: <RiMoneyDollarBoxLine /> },
     { label: "Zoezi Soma", path: "/admin/soma", icon: <ImBooks /> },
     { label: "System Management", path: "/admin/system", icon: <MdSettings /> },
