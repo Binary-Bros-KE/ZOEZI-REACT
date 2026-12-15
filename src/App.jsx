@@ -42,6 +42,7 @@ import AlumniRegistration from "./pages/Alumni/AlumniRegistration";
 import ElearningUsers from "./pages/Admin/Soma/ElearningUsers";
 import SystemManagement from "./pages/Admin/SystemManagement/SystemManagement";
 import AdminTrylist from "./pages/Admin/Trylist/AdminTrylist";
+import AdminUsers from "./pages/Admin/AdminUsers/AdminUsers";
 import PaymentResult from "./pages/Payment/PaymentResult";
 
 
@@ -102,6 +103,7 @@ function App() {
         <Route path="/admin/soma" element={<ElearningUsers />} />
         <Route path="/admin/trylist" element={<AdminTrylist />} />
         <Route path="/admin/system" element={<SystemManagement />} />
+        <Route path="/admin/admins" element={<AdminUsers />} />
 
         {/* User Dashboards - Type-Specific Routes */}
         <Route

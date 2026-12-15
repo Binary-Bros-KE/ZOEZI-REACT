@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { ADMIN_AUTH_EXPIRED_EVENT } from '../utils/adminFetch';
+import { ADMIN_AUTH_EXPIRED_EVENT, ADMIN_AUTH_LOGIN_EVENT } from '../utils/adminFetch';
 
 const API_BASE_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -79,6 +79,8 @@ const login = async (username, password) => {
       };
       
       localStorage.setItem('adminAuth', JSON.stringify(authData));
+      // Release admin API requests that were waiting for a login (see utils/adminFetch.js)
+      window.dispatchEvent(new Event(ADMIN_AUTH_LOGIN_EVENT));
       setIsAuthenticated(true);
       toast.success(`Welcome ${username}!`);
       return true;
