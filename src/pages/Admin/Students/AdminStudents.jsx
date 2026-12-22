@@ -23,6 +23,7 @@ export default function AdminStudents() {
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [branchFilter, setBranchFilter] = useState('');
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [graduateModalOpen, setGraduateModalOpen] = useState(false);
@@ -33,7 +34,7 @@ export default function AdminStudents() {
 
   useEffect(() => {
     fetchStudents();
-  }, [pagination.skip]);
+  }, [pagination.skip, branchFilter]);
 
   const fetchStudents = async () => {
     setLoading(true);
@@ -41,7 +42,8 @@ export default function AdminStudents() {
       const query = new URLSearchParams({
         limit: pagination.limit,
         skip: pagination.skip,
-        ...(searchTerm && { search: searchTerm })
+        ...(searchTerm && { search: searchTerm }),
+        ...(branchFilter && { branch: branchFilter })
       });
 
       const response = await fetch(`${API_BASE_URL}/students?${query}`);
@@ -243,6 +245,22 @@ export default function AdminStudents() {
               className="flex-1 px-4 py-2 border-2 rounded-lg focus:outline-none transition-colors"
               style={{ borderColor: '#d4a644' }}
             />
+            <select
+              value={branchFilter}
+              onChange={(e) => {
+                setPagination({ ...pagination, skip: 0 });
+                setBranchFilter(e.target.value);
+              }}
+              className="px-4 py-2 border-2 rounded-lg focus:outline-none bg-white"
+              style={{ borderColor: '#d4a644' }}
+              aria-label="Filter by branch"
+            >
+              <option value="">All branches</option>
+              <option value="Nairobi">Nairobi</option>
+              <option value="Kisumu">Kisumu</option>
+              <option value="Mombasa">Mombasa</option>
+              <option value="none">No branch yet</option>
+            </select>
             <button
               type="submit"
               className="px-6 py-2 rounded-lg font-semibold text-white transition-colors"
@@ -301,7 +319,10 @@ export default function AdminStudents() {
                               </div>
                             </div>
                           </td>
-                          <td className="px-6 py-4 text-sm">{student.course || 'N/A'}</td>
+                          <td className="px-6 py-4 text-sm">
+                            {student.course || 'N/A'}
+                            <p className="text-xs text-gray-500">📍 {student.branch || 'No branch'}</p>
+                          </td>
                           <td className="px-0 py-4 text-center">
                             <span
                               className="px-3 py-1 rounded-full text-sm font-semibold text-white"

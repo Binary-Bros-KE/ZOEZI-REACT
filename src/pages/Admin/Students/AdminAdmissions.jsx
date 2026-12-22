@@ -25,6 +25,7 @@ export default function AdminAdmissions() {
     qualification: "",
     course: "",
     trainingMode: "",
+    branch: "",
     preferredIntake: "",
     preferredStartDate: "",
     startDate: "",
@@ -132,6 +133,7 @@ export default function AdminAdmissions() {
     if (!formData.qualification) newErrors.qualification = "Highest qualification is required"
     if (!formData.course) newErrors.course = "Course is required"
     if (!formData.trainingMode) newErrors.trainingMode = "Training mode is required"
+    if (!formData.branch) newErrors.branch = "Branch is required"
     if (!formData.preferredIntake) newErrors.preferredIntake = "Preferred intake is required"
     if (!formData.preferredStartDate) newErrors.preferredStartDate = "Preferred start date is required"
     if (!formData.kcseGrade.trim()) newErrors.kcseGrade = "KCSE grade is required"
@@ -208,6 +210,7 @@ export default function AdminAdmissions() {
         qualification: "",
         course: "",
         trainingMode: "",
+        branch: "",
         preferredIntake: "",
         preferredStartDate: "",
         startDate: "",
@@ -605,6 +608,27 @@ export default function AdminAdmissions() {
                     </label>
                   </div>
                   {errors.trainingMode && <span style={{ color: "#d32f2f", fontSize: "0.85rem", marginTop: "0.25rem", display: "block" }}>{errors.trainingMode}</span>}
+                </div>
+
+                <div style={{ marginBottom: "1.5rem" }}>
+                  <label style={{ display: "block", fontWeight: "600", color: "#2b2520", marginBottom: "0.75rem" }}>
+                    Branch <span style={{ color: "#d4a644" }}>*</span>
+                  </label>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "2rem" }}>
+                    {["Nairobi", "Kisumu", "Mombasa"].map((branch) => (
+                      <label key={branch} style={{ display: "flex", alignItems: "center", gap: "0.5rem", cursor: "pointer" }}>
+                        <input
+                          type="radio"
+                          name="branch"
+                          value={branch}
+                          checked={formData.branch === branch}
+                          onChange={handleChange}
+                        />
+                        {branch}
+                      </label>
+                    ))}
+                  </div>
+                  {errors.branch && <span style={{ color: "#d32f2f", fontSize: "0.85rem", marginTop: "0.25rem", display: "block" }}>{errors.branch}</span>}
                 </div>
 
                 <div style={{ marginBottom: "1.5rem" }}>

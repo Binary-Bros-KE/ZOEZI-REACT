@@ -262,7 +262,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Demographics Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           {/* Gender Breakdown */}
           <div className="bg-white rounded-xl shadow-lg p-6">
             <h3 className="text-lg font-bold mb-4" style={{ color: '#2b2520' }}>
@@ -316,6 +316,38 @@ export default function AdminDashboard() {
                         style={{
                           width: `${stats?.students.total > 0 ? (mode.count / stats.students.total) * 100 : 0}%`,
                           backgroundColor: '#2b8a3e'
+                        }}
+                      ></div>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p className="text-gray-600 text-sm">No data available</p>
+              )}
+            </div>
+          </div>
+
+          {/* Branch */}
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <h3 className="text-lg font-bold mb-4" style={{ color: '#2b2520' }}>
+              📍 Branch Distribution
+            </h3>
+            <div className="space-y-3">
+              {stats?.students.byBranch && stats.students.byBranch.length > 0 ? (
+                stats.students.byBranch.map((branch, idx) => (
+                  <div key={idx}>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-sm font-semibold text-gray-700">{branch._id || 'Not specified'}</span>
+                      <span className="text-sm font-bold" style={{ color: '#1971c2' }}>
+                        {branch.count} students
+                      </span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div
+                        className="h-2 rounded-full"
+                        style={{
+                          width: `${stats?.students.total > 0 ? (branch.count / stats.students.total) * 100 : 0}%`,
+                          backgroundColor: '#1971c2'
                         }}
                       ></div>
                     </div>

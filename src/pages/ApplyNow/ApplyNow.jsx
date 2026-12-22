@@ -39,6 +39,7 @@ export default function ApplyNow() {
     howHeardAbout: [],
     otherSource: "",
     trainingMode: "",
+    branch: "",
     preferredStartDate: "",
     kcseGrade: "",
     feePayer: "",
@@ -66,7 +67,9 @@ export default function ApplyNow() {
     "Certificate in Strength & Conditioning",
   ]
 
-  const howHeardAboutOptions = ["Instagram", "Facebook", "Tiktok", "Through a friend", "Other"]
+  const branches = ["Nairobi", "Kisumu", "Mombasa"]
+
+  const howHeardAboutOptions =["Instagram", "Facebook", "Tiktok", "Through a friend", "Other"]
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
@@ -113,6 +116,7 @@ export default function ApplyNow() {
       newErrors.otherSource = "Please specify the source"
     }
     if (!formData.trainingMode) newErrors.trainingMode = "Training mode is required"
+    if (!formData.branch) newErrors.branch = "Please choose the branch you want to enroll at"
     if (!formData.preferredStartDate) newErrors.preferredStartDate = "Preferred start date is required"
     if (!formData.kcseGrade.trim()) newErrors.kcseGrade = "KCSE grade is required"
     if (!formData.feePayer.trim()) newErrors.feePayer = "Fee payer information is required"
@@ -173,6 +177,7 @@ export default function ApplyNow() {
         howHeardAbout: [],
         otherSource: "",
         trainingMode: "",
+        branch: "",
         preferredStartDate: "",
         kcseGrade: "",
         feePayer: "",
@@ -516,6 +521,27 @@ export default function ApplyNow() {
                   {errors.trainingMode && (
                     <span style={{ color: "#d32f2f", fontSize: "0.85rem" }}>{errors.trainingMode}</span>
                   )}
+                </div>
+
+                <div className="form-group full-width">
+                  <label>
+                    Branch You Want to Enroll At <span style={{ color: "#d4a644" }}>*</span>
+                  </label>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "2rem", marginTop: "0.5rem" }}>
+                    {branches.map((branch) => (
+                      <label key={branch} style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                        <input
+                          type="radio"
+                          name="branch"
+                          value={branch}
+                          checked={formData.branch === branch}
+                          onChange={handleChange}
+                        />
+                        {branch}
+                      </label>
+                    ))}
+                  </div>
+                  {errors.branch && <span style={{ color: "#d32f2f", fontSize: "0.85rem" }}>{errors.branch}</span>}
                 </div>
               </div>
 

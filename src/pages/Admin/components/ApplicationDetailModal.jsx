@@ -89,6 +89,10 @@ export default function ApplicationDetailModal({ application, onClose }) {
                 <span className="detail-value">{application.trainingMode}</span>
               </div>
               <div className="detail-item">
+                <span className="detail-label">Branch</span>
+                <span className="detail-value">{application.branch || 'Not specified'}</span>
+              </div>
+              <div className="detail-item">
                 <span className="detail-label">Preferred Intake</span>
                 <span className="detail-value">{application.preferredIntake}</span>
               </div>

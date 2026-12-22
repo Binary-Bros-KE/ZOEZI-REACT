@@ -115,6 +115,10 @@ export const StudentDetailModal = ({ student, isOpen, onClose }) => {
                 <p className="font-medium">{student.trainingMode || 'N/A'}</p>
               </div>
               <div>
+                <p className="text-sm text-gray-600">Branch</p>
+                <p className="font-medium">{student.branch || 'N/A'}</p>
+              </div>
+              <div>
                 <p className="text-sm text-gray-600">Preferred Intake</p>
                 <p className="font-medium">{student.preferredIntake || 'N/A'}</p>
               </div>

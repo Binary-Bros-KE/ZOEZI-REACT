@@ -124,6 +124,7 @@ export default function AdminDetails() {
             qualification: student.qualification,
             course: student.course,
             trainingMode: student.trainingMode,
+            branch: student.branch,
             courseDuration: student.courseDuration,
             // Financial tab
             courseFee: student.courseFee,
@@ -303,6 +304,7 @@ export default function AdminDetails() {
                         qualification: editData.qualification,
                         course: editData.course,
                         trainingMode: editData.trainingMode,
+                        branch: editData.branch,
                         courseDuration: editData.courseDuration
                     };
                     section = 'academic';
@@ -834,6 +836,22 @@ export default function AdminDetails() {
                                             className="w-full px-4 py-2 border-2 rounded-lg focus:outline-none"
                                             style={{ borderColor: '#d4a644' }}
                                         />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                            Branch
+                                        </label>
+                                        <select
+                                            value={editData.branch || ''}
+                                            onChange={(e) => handleInputChange('branch', e.target.value)}
+                                            className="w-full px-4 py-2 border-2 rounded-lg focus:outline-none"
+                                            style={{ borderColor: '#d4a644' }}
+                                        >
+                                            <option value="">Not specified</option>
+                                            <option value="Nairobi">Nairobi</option>
+                                            <option value="Kisumu">Kisumu</option>
+                                            <option value="Mombasa">Mombasa</option>
+                                        </select>
                                     </div>
                                     <div>
                                         <label className="block text-sm font-semibold text-gray-700 mb-2">
