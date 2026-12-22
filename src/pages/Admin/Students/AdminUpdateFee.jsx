@@ -4,7 +4,6 @@ import toast from 'react-hot-toast';
 import { StudentDetailModal } from '../components/StudentDetailModal';
 import { EnhancedUpdateFeeModal } from '../components/EnhancedUpdateFeeModal';
 import AdminLayout from "../AdminLayout/AdminLayout"
-import { Link } from "react-router-dom"
 
 const AdminUpdateFee = () => {
   const [students, setStudents] = useState([]);
@@ -93,33 +92,6 @@ const AdminUpdateFee = () => {
             💰 Fee Management
           </h2>
           <p className="text-sm text-gray-600 mb-4">Manage student upfront payments and track balances</p>
-          <div className='flex gap-2'>
-            <Link
-              className='bg-primary-gold text-white px-4 py-2 rounded-lg font-semibold hover:bg-primary-yellow transition-colors'
-              to="/admin/students">
-              Students
-            </Link>
-            <Link
-              className='bg-blue-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-500 transition-colors'
-              to="/admin/applications">
-              Applications
-            </Link>
-            <Link
-              className='bg-green-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-500 transition-colors'
-              to="/admin/admissions">
-              Admissions
-            </Link>
-            <Link
-              className='bg-red-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-500 transition-colors'
-              to="/admin/update-fee">
-              Update Fee
-            </Link>
-            <Link
-              className='bg-purple-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-purple-500 transition-colors'
-              to="/admin/details">
-              Details
-            </Link>
-          </div>
         </div>
 
         {/* Stats Cards */}

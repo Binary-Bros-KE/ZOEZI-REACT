@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { FaEye, FaSearch, FaFilter, FaSort, FaUserGraduate, FaBook, FaCalendarCheck, FaPercentage, FaCertificate, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
 import AdminLayout from '../AdminLayout/AdminLayout';
-import { Link } from "react-router-dom";
 
 const API_BASE_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -153,38 +152,6 @@ export default function ElearningUsers() {
       <div className="w-full">
         {/* Header */}
         <div className="mb-6">
-          <div className='flex gap-2 mb-4 flex-wrap'>
-            <Link
-              className='bg-primary-gold text-white px-4 py-2 rounded-lg font-semibold hover:bg-primary-yellow transition-colors'
-              to="/admin/students">
-              Students
-            </Link>
-            <Link
-              className='bg-blue-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-500 transition-colors'
-              to="/admin/applications">
-              Applications
-            </Link>
-            <Link
-              className='bg-green-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-500 transition-colors'
-              to="/admin/admissions">
-              Admissions
-            </Link>
-            <Link
-              className='bg-red-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-500 transition-colors'
-              to="/admin/update-fee">
-              Update Fee
-            </Link>
-            <Link
-              className='bg-purple-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-purple-500 transition-colors'
-              to="/admin/details">
-              Details
-            </Link>
-            <Link
-              className='bg-indigo-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-500 transition-colors border-2 border-indigo-600'
-              to="/admin/elearning-users">
-              E-Learning Users
-            </Link>
-          </div>
           <h2 className="text-2xl font-bold mb-2" style={{ color: '#2b2520' }}>
             🎓 E-Learning Users Management
           </h2>

@@ -8,7 +8,6 @@ import AdminLayout from '../AdminLayout/AdminLayout';
 import { LuScanEye } from 'react-icons/lu';
 import { GiGraduateCap } from 'react-icons/gi';
 import { PiStudentBold } from 'react-icons/pi';
-import { Link } from 'react-router-dom';
 
 const API_BASE_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -208,44 +207,17 @@ export default function AdminStudents() {
             </h2>
             <p className="text-sm text-gray-600">Manage student records and graduate students</p>
           </div>
-          <div className='flex gap-2'>
-            <Link
-              className='bg-primary-gold text-white px-4 py-2 rounded-lg font-semibold hover:bg-primary-yellow transition-colors'
-              to="/admin/students">
-              Students
-            </Link>
-            <Link
-              className='bg-blue-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-500 transition-colors'
-              to="/admin/applications">
-              Applications
-            </Link>
-            <Link
-              className='bg-green-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-500 transition-colors'
-              to="/admin/admissions">
-              Admissions
-            </Link>
-            <Link
-              className='bg-red-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-500 transition-colors'
-              to="/admin/update-fee">
-              Update Fee
-            </Link>
-            <Link
-              className='bg-purple-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-purple-500 transition-colors'
-              to="/admin/details">
-              Details
-            </Link>
-          </div>
         </div>
 
         {/* Search & Filter Section */}
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
-          <form onSubmit={handleSearch} className="flex gap-3">
+          <form onSubmit={handleSearch} className="flex flex-wrap gap-3">
             <input
               type="text"
               placeholder="Search by name, email, phone, or admission number..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="flex-1 px-4 py-2 border-2 rounded-lg focus:outline-none transition-colors"
+              className="flex-1 min-w-[220px] px-4 py-2 border-2 rounded-lg focus:outline-none transition-colors"
               style={{ borderColor: '#d4a644' }}
             />
             <select

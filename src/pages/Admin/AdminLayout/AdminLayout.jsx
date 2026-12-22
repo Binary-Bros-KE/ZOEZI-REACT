@@ -1,40 +1,105 @@
-import { FaBook, FaChalkboardTeacher, FaUserShield, FaUserTie } from "react-icons/fa";
 import { useNavigate, useLocation } from "react-router-dom"
 import { useAdminAuth } from "../../../hooks/useAdminAuth";
 import AdminAuthModal from "../components/AdminAuthModal";
-import { LuGraduationCap, LuUsers } from "react-icons/lu";
+import {
+  LuBookOpen, LuChevronLeft, LuChevronRight, LuClipboardList, LuFileText, LuGraduationCap, LuLibrary,
+  LuLogOut, LuMenu, LuMonitorPlay, LuPresentation, LuRefreshCw, LuServer, LuSettings, LuShieldCheck,
+  LuUser, LuUserCheck, LuUserPlus, LuUsers, LuWallet, LuX,
+} from "react-icons/lu";
 import { RiMoneyDollarBoxLine } from "react-icons/ri";
-import { MdOutlineDashboard, MdSettings } from "react-icons/md";
+import { MdOutlineDashboard } from "react-icons/md";
 import { useState, useEffect } from "react"
-import { ImBooks } from "react-icons/im";
-import { FaListCheck } from "react-icons/fa6";
 import "./AdminLayout.css"
+
+// Sidebar sections. Each page lives under the category it belongs to, so pages no longer repeat their own tab bars.
+const MENU = [
+  {
+    category: "Overview",
+    items: [{ label: "Dashboard", path: "/admin", icon: <MdOutlineDashboard /> }],
+  },
+  {
+    category: "Students",
+    items: [
+      { label: "All Students", path: "/admin/students", icon: <LuUsers /> },
+      { label: "Applications", path: "/admin/applications", icon: <LuFileText /> },
+      { label: "Admissions", path: "/admin/admissions", icon: <LuUserPlus /> },
+      { label: "School Fees", path: "/admin/update-fee", icon: <LuWallet /> },
+      { label: "Student Records", path: "/admin/details", icon: <LuClipboardList /> },
+      { label: "Alumni", path: "/admin/alumni", icon: <LuGraduationCap /> },
+    ],
+  },
+  {
+    category: "Academics",
+    items: [
+      { label: "Courses", path: "/admin/courses", icon: <LuBookOpen /> },
+      { label: "Curriculum", path: "/admin/curriculum", icon: <LuLibrary /> },
+      { label: "Tutors", path: "/admin/tutors", icon: <LuPresentation /> },
+      { label: "Allotment", path: "/admin/assignments", icon: <LuUserCheck /> },
+    ],
+  },
+  {
+    category: "Finance",
+    items: [{ label: "Settlements", path: "/admin/settlements", icon: <RiMoneyDollarBoxLine /> }],
+  },
+  {
+    category: "E-Learning",
+    items: [{ label: "Zoezi Soma", path: "/admin/soma", icon: <LuMonitorPlay /> }],
+  },
+  {
+    category: "System",
+    items: [
+      { label: "System Management", path: "/admin/system", icon: <LuSettings /> },
+      { label: "Admin Users", path: "/admin/admins", icon: <LuShieldCheck /> },
+      { label: "Server Subscriptions", path: "/admin/trylist", icon: <LuServer /> },
+    ],
+  },
+]
+
+const COLLAPSED_KEY = "adminSidebarCollapsed"
+
+const readCollapsed = () => {
+  try {
+    return localStorage.getItem(COLLAPSED_KEY) === "true"
+  } catch {
+    return false
+  }
+}
+
+const adminName = () => {
+  try {
+    return JSON.parse(localStorage.getItem('adminAuth'))?.username || 'Admin User'
+  } catch {
+    return 'Admin User'
+  }
+}
 
 export default function AdminLayout({ children }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [collapsed, setCollapsed] = useState(readCollapsed)
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [hasCheckedInitialAuth, setHasCheckedInitialAuth] = useState(false)
 
   const { isAuthenticated, isChecking, login, logout, checkAuth } = useAdminAuth()
 
-  const menuItems = [
-    { label: "Dashboard", path: "/admin", icon: <MdOutlineDashboard /> },
-    { label: "Students", path: "/admin/students", icon: <LuUsers /> },
-    { label: "Tutors", path: "/admin/tutors", icon: <FaChalkboardTeacher /> },
-    { label: "Allotment", path: "/admin/assignments", icon: <FaUserTie /> },
-    { label: "Courses", path: "/admin/courses", icon: <FaBook /> },
-    { label: "Curriculum", path: "/admin/curriculum", icon: <ImBooks /> },
-    { label: "Alumni", path: "/admin/alumni", icon: <LuGraduationCap /> },
-    { label: "Settlements", path: "/admin/settlements", icon: <RiMoneyDollarBoxLine /> },
-    { label: "Zoezi Soma", path: "/admin/soma", icon: <ImBooks /> },
-    { label: "System Management", path: "/admin/system", icon: <MdSettings /> },
-    { label: "Admin Users", path: "/admin/admins", icon: <FaUserShield /> },
-    { label: "Server Subscriptions", path: "/admin/trylist", icon: <FaListCheck /> },
-  ]
-
   const isActive = (path) => location.pathname === path
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      try {
+        localStorage.setItem(COLLAPSED_KEY, String(!prev))
+      } catch {
+        // Remembering the choice is a convenience; the toggle still works without storage.
+      }
+      return !prev
+    })
+  }
+
+  const go = (path) => {
+    navigate(path)
+    setMobileOpen(false)
+  }
 
   // Check authentication on mount
   useEffect(() => {
@@ -78,15 +143,6 @@ export default function AdminLayout({ children }) {
     setShowAuthModal(true);
   }
 
-  const scrollStyle = {
-    overflowY: 'scroll',
-    WebkitScrollbar: {
-      display: 'none',
-    },
-    msOverflowStyle: 'none',
-    scrollbarWidth: 'none',
-  };
-
   // Show loading while checking initial authentication
   if (!hasCheckedInitialAuth || isChecking) {
     return (
@@ -99,6 +155,8 @@ export default function AdminLayout({ children }) {
     );
   }
 
+  const name = adminName()
+
   return (
     <>
       <AdminAuthModal
@@ -110,53 +168,92 @@ export default function AdminLayout({ children }) {
 
       {isAuthenticated && (
         <div className="admin-container">
+          {mobileOpen && <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)} />}
+
           {/* Sidebar */}
-          <aside style={scrollStyle} className={`admin-sidebar ${sidebarOpen ? "open" : "closed"}`}>
-            <div className="sidebar-header">
-              <h2 className="sidebar-title">NZI ADMIN</h2>
+          <aside className={`admin-sidebar ${collapsed ? "collapsed" : ""} ${mobileOpen ? "mobile-open" : ""}`}>
+            {/* Edge controls: collapse/expand and refresh, always reachable even when collapsed */}
+            <div className="sidebar-edge-controls">
               <button
-                className="toggle-btn"
-                onClick={() => setSidebarOpen(!sidebarOpen)}
+                className="edge-btn edge-btn-toggle"
+                onClick={toggleCollapsed}
+                title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
               >
-                {sidebarOpen ? "←" : "→"}
+                {collapsed ? <LuChevronRight /> : <LuChevronLeft />}
+              </button>
+              <button
+                className="edge-btn"
+                onClick={() => window.location.reload()}
+                title="Refresh page"
+                aria-label="Refresh page"
+              >
+                <LuRefreshCw />
+              </button>
+            </div>
+
+            <div className="sidebar-header">
+              <div className="sidebar-logo">
+                <img src="/favicon.png" alt="Nairobi Zoezi Institute" />
+              </div>
+              <div className="sidebar-brand">
+                <span className="sidebar-title">NZI Admin</span>
+                <span className="sidebar-subtitle">Nairobi Zoezi Institute</span>
+              </div>
+              <button className="sidebar-close" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+                <LuX />
               </button>
             </div>
 
             <nav className="sidebar-nav">
-              {menuItems.map((item) => (
-                <button
-                  key={item.path}
-                  onClick={() => navigate(item.path)}
-                  className={`nav-item ${isActive(item.path) ? "active" : ""}`}
-                >
-                  <span className="nav-icon">{item.icon}</span>
-                  {sidebarOpen && <span className="nav-label">{item.label}</span>}
-                </button>
+              {MENU.map((section) => (
+                <div key={section.category} className="nav-section">
+                  <div className="nav-category">{section.category}</div>
+                  <div className={`nav-group ${section.items.length > 1 ? "tree" : ""}`}>
+                    {section.items.map((item) => (
+                      <button
+                        key={item.path}
+                        onClick={() => go(item.path)}
+                        className={`nav-item ${isActive(item.path) ? "active" : ""}`}
+                        title={collapsed ? item.label : undefined}
+                        aria-current={isActive(item.path) ? "page" : undefined}
+                      >
+                        <span className="nav-icon">{item.icon}</span>
+                        <span className="nav-label">{item.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               ))}
             </nav>
 
             <div className="sidebar-footer">
-              <button className="logout-btn" onClick={handleLogout}>
-                {sidebarOpen ? "🚪 Logout" : "🚪"}
-              </button>
+              <div className="user-card">
+                <div className="user-avatar">
+                  <LuUser />
+                </div>
+                <div className="user-info">
+                  <span className="user-name">{name}</span>
+                  <span className="user-role">Administrator</span>
+                </div>
+                <button className="logout-btn" onClick={handleLogout} title="Log out" aria-label="Log out">
+                  <LuLogOut />
+                </button>
+              </div>
             </div>
           </aside>
 
           {/* Main Content */}
           <main className="admin-content">
             <div className="admin-header">
-              <h1>NZI Administration Panel</h1>
+              <div className="admin-header-title">
+                <button className="mobile-menu-btn" onClick={() => setMobileOpen(true)} aria-label="Open menu">
+                  <LuMenu />
+                </button>
+                <h1>NZI Administration Panel</h1>
+              </div>
               <div className="admin-user">
-                <span className="font-bold capitalize">
-                  {(() => {
-                    try {
-                      const authData = JSON.parse(localStorage.getItem('adminAuth'));
-                      return authData?.username || 'Admin User';
-                    } catch {
-                      return 'Admin User';
-                    }
-                  })()}
-                </span>
+                <span className="font-bold capitalize">{name}</span>
                 <div className="text-xs text-green-600 bg-green-100 px-2 py-1 rounded">
                   ● Authenticated
                 </div>

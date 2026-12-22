@@ -2,7 +2,6 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import AdminLayout from "../AdminLayout/AdminLayout"
 import toast from "react-hot-toast"
-import { Link } from "react-router-dom"
 
 const API_BASE_URL = import.meta.env.VITE_SERVER_URL
 
@@ -245,33 +244,6 @@ export default function AdminAdmissions() {
         <div style={{ margin: "0 auto", padding: "0 1rem" }}>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div style={{ marginBottom: "2rem" }}>
-              <div className='flex gap-2'>
-                <Link
-                  className='bg-primary-gold text-white px-4 py-2 rounded-lg font-semibold hover:bg-primary-yellow transition-colors'
-                  to="/admin/students">
-                  Students
-                </Link>
-                <Link
-                  className='bg-blue-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-500 transition-colors'
-                  to="/admin/applications">
-                  Applications
-                </Link>
-                <Link
-                  className='bg-green-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-500 transition-colors'
-                  to="/admin/admissions">
-                  Admissions
-                </Link>
-                <Link
-                  className='bg-red-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-red-500 transition-colors'
-                  to="/admin/update-fee">
-                  Update Fee
-                </Link>
-                <Link
-                  className='bg-purple-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-purple-500 transition-colors'
-                  to="/admin/details">
-                  Details
-                </Link>
-              </div>
               <h2 style={{ color: "#2b2520", fontSize: "2.5rem", fontWeight: "700", marginBottom: "0.5rem" }}>
                 Manual Student Admissions
               </h2>
