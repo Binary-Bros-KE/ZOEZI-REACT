@@ -48,6 +48,7 @@ export default function ApplyNow() {
     nextOfKinRelationship: "",
     nextOfKinPhone: "",
     agreedToTerms: false,
+    website: "", // hidden bot trap; people never see or fill it
   })
 
   const [showSuccess, setShowSuccess] = useState(false)
@@ -150,11 +151,11 @@ export default function ApplyNow() {
         body: JSON.stringify(formData),
       })
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
+      const data = await response.json().catch(() => ({}))
 
-      const data = await response.json()
+      if (!response.ok) {
+        throw new Error(data.message || `HTTP error! status: ${response.status}`)
+      }
 
       console.log("[v0] Application submitted successfully:", data)
 
@@ -186,11 +187,14 @@ export default function ApplyNow() {
         nextOfKinRelationship: "",
         nextOfKinPhone: "",
         agreedToTerms: false,
+        website: "",
       })
       setErrors({})
     } catch (error) {
       console.error("[v0] Error submitting application:", error)
-      toast.error("Failed to submit application. Please try again.")
+      toast.error(error.message?.startsWith("HTTP error") || error.message === "Failed to fetch"
+        ? "Failed to submit application. Please try again."
+        : error.message)
     } finally {
       setIsLoading(false)
     }
@@ -207,6 +211,20 @@ export default function ApplyNow() {
             </div>
 
             <form className="apply-form" onSubmit={handleSubmit}>
+              {/* Bot trap: off-screen and skipped by keyboard and screen readers, so only bots fill it in */}
+              <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: "1px", height: "1px", overflow: "hidden" }}>
+                <label htmlFor="website">Website</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  value={formData.website}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               {/* Personal Information */}
               <div style={{ marginBottom: "2rem" }}>
                 <h3
