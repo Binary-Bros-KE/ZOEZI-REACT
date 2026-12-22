@@ -9,11 +9,14 @@ import "./AdminApplications.css"
 import { FaRegCheckCircle } from "react-icons/fa";
 import { IoMdCloseCircleOutline } from "react-icons/io";
 import { LuRefreshCcw } from "react-icons/lu";
-import { MdOutlineMarkEmailRead } from "react-icons/md";
+import { MdOutlineMarkEmailRead, MdDeleteOutline } from "react-icons/md";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 
 const API_BASE_URL = import.meta.env.VITE_SERVER_URL
+
+// Round action button in one colour: the icon in full colour on a translucent disc of the same colour.
+const actionColor = (hex) => ({ "--action-color": hex, "--action-bg": `${hex}26` })
 
 const defaultAcknowledgementMessage = (app) =>
   `Thank you for applying to Nairobi Zoezi School${app?.course ? ` for the ${app.course} course` : ""}. We have received your application and it is now being processed.
@@ -428,58 +431,64 @@ export default function AdminApplications() {
                     </td>
                     <td className="cell-date">{formatDate(app.createdAt)}</td>
                     <td className="cell-actions">
-                      <div style={{ display: "flex", gap: "1px", placeItems: "center" }}>
+                      <div className="action-buttons">
                         <button
-                          className="btn-view"
+                          className="action-btn"
                           onClick={() => setSelectedApplication(app)}
                           title="View Details"
-                          style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#3b82f6" }}
+                          aria-label="View Details"
+                          style={actionColor("#3b82f6")}
                         >
                           <TbScanEye />
                         </button>
                         {(app.status === "pending" || app.status === "acknowledged") && (
                           <button
-                            className="btn-acknowledge"
+                            className="action-btn"
                             onClick={() => handleAcknowledge(app)}
                             title={app.status === "acknowledged" ? "Resend Acknowledgement / Next Steps" : "Acknowledge & Send Next Steps"}
-                            style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#3b82f6" }}
+                            aria-label="Acknowledge by email"
+                            style={actionColor("#6366f1")}
                           >
                             <MdOutlineMarkEmailRead />
                           </button>
                         )}
                         <button
-                          className="btn-whatsapp"
+                          className="action-btn"
                           onClick={() => setWhatsAppApp(app)}
                           title="Send WhatsApp Message"
-                          style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#25D366" }}
+                          aria-label="Send WhatsApp Message"
+                          style={actionColor("#25D366")}
                         >
                           <FaWhatsapp />
                         </button>
                         {app.status === "acknowledged" && (
                           <button
-                            className="btn-admit"
+                            className="action-btn"
                             onClick={() => handleAdmit(app.applicationNumber)}
                             title="Admit Application"
-                            style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#10b981" }}
+                            aria-label="Admit Application"
+                            style={actionColor("#10b981")}
                           >
                             <FaRegCheckCircle />
                           </button>
                         )}
                         <button
-                          className="btn-reject"
+                          className="action-btn"
                           onClick={() => handleReject(app.applicationNumber)}
                           title="Reject Application"
-                          style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#f59e0b" }}
+                          aria-label="Reject Application"
+                          style={actionColor("#f59e0b")}
                         >
                           <IoMdCloseCircleOutline />
                         </button>
                         <button
-                          className="btn-delete"
+                          className="action-btn"
                           onClick={() => handleDelete(app.applicationNumber)}
                           title="Delete Application"
-                          style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#ef4444" }}
+                          aria-label="Delete Application"
+                          style={actionColor("#ef4444")}
                         >
-                          🗑️
+                          <MdDeleteOutline />
                         </button>
                       </div>
                     </td>
