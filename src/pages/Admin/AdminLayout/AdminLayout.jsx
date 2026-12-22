@@ -15,41 +15,41 @@ import "./AdminLayout.css"
 const MENU = [
   {
     category: "Overview",
-    items: [{ label: "Dashboard", path: "/admin", icon: <MdOutlineDashboard /> }],
+    items: [{ label: "Dashboard", path: "/admin", subtitle: "Welcome back! Here is your school overview.", icon: <MdOutlineDashboard /> }],
   },
   {
     category: "Students",
     items: [
-      { label: "All Students", path: "/admin/students", icon: <LuUsers /> },
-      { label: "Applications", path: "/admin/applications", icon: <LuFileText /> },
-      { label: "Admissions", path: "/admin/admissions", icon: <LuUserPlus /> },
-      { label: "School Fees", path: "/admin/update-fee", icon: <LuWallet /> },
-      { label: "Student Records", path: "/admin/details", icon: <LuClipboardList /> },
-      { label: "Alumni", path: "/admin/alumni", icon: <LuGraduationCap /> },
+      { label: "All Students", path: "/admin/students", subtitle: "Manage student records and graduate students", icon: <LuUsers /> },
+      { label: "Applications", path: "/admin/applications", subtitle: "Manage and review student applications", icon: <LuFileText /> },
+      { label: "Admissions", path: "/admin/admissions", subtitle: "Fill in all required information to create a new student record", icon: <LuUserPlus /> },
+      { label: "School Fees", path: "/admin/update-fee", subtitle: "Manage student upfront payments and track balances", icon: <LuWallet /> },
+      { label: "Student Records", path: "/admin/details", subtitle: "View and edit student and alumni information", icon: <LuClipboardList /> },
+      { label: "Alumni", path: "/admin/alumni", subtitle: "View graduated students and their academic records", icon: <LuGraduationCap /> },
     ],
   },
   {
     category: "Academics",
     items: [
-      { label: "Courses", path: "/admin/courses", icon: <LuBookOpen /> },
-      { label: "Curriculum", path: "/admin/curriculum", icon: <LuLibrary /> },
-      { label: "Tutors", path: "/admin/tutors", icon: <LuPresentation /> },
+      { label: "Courses", path: "/admin/courses", subtitle: "Create and manage courses for your e-learning platform", icon: <LuBookOpen /> },
+      { label: "Curriculum", path: "/admin/curriculum", subtitle: "Manage course curriculum and content", icon: <LuLibrary /> },
+      { label: "Tutors", path: "/admin/tutors", subtitle: "Manage tutors, their profiles and course assignments", icon: <LuPresentation /> },
       { label: "Allotment", path: "/admin/assignments", icon: <LuUserCheck /> },
     ],
   },
   {
     category: "Finance",
-    items: [{ label: "Settlements", path: "/admin/settlements", icon: <RiMoneyDollarBoxLine /> }],
+    items: [{ label: "Settlements", path: "/admin/settlements", subtitle: "Manage tutor payments and track financial metrics", icon: <RiMoneyDollarBoxLine /> }],
   },
   {
     category: "E-Learning",
-    items: [{ label: "Zoezi Soma", path: "/admin/soma", icon: <LuMonitorPlay /> }],
+    items: [{ label: "Zoezi Soma", path: "/admin/soma", subtitle: "Manage and monitor all e-learning platform users", icon: <LuMonitorPlay /> }],
   },
   {
     category: "System",
     items: [
-      { label: "System Management", path: "/admin/system", icon: <LuSettings /> },
-      { label: "Admin Users", path: "/admin/admins", icon: <LuShieldCheck /> },
+      { label: "System Management", path: "/admin/system", subtitle: "Manage system settings and configurations", icon: <LuSettings /> },
+      { label: "Admin Users", path: "/admin/admins", subtitle: "Manage who can sign in to this admin panel", icon: <LuShieldCheck /> },
       { label: "Server Subscriptions", path: "/admin/trylist", icon: <LuServer /> },
     ],
   },
@@ -156,6 +156,8 @@ export default function AdminLayout({ children }) {
   }
 
   const name = adminName()
+  // The top bar shows the open page's title, so pages don't spend their first screen on a heading
+  const page = MENU.flatMap((section) => section.items).find((item) => isActive(item.path))
 
   return (
     <>
@@ -250,7 +252,10 @@ export default function AdminLayout({ children }) {
                 <button className="mobile-menu-btn" onClick={() => setMobileOpen(true)} aria-label="Open menu">
                   <LuMenu />
                 </button>
-                <h1>NZI Administration Panel</h1>
+                <div className="admin-page-heading">
+                  <h1>{page?.label || "Admin"}</h1>
+                  {page?.subtitle && <p>{page.subtitle}</p>}
+                </div>
               </div>
               <div className="admin-user">
                 <span className="font-bold capitalize">{name}</span>

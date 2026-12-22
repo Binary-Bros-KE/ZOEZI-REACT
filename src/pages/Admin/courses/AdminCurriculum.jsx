@@ -340,12 +340,8 @@ useEffect(() => {
         <AdminLayout>
             <div className="min-h-screen bg-white p-4 md:p-6">
                 {/* Header */}
-                <div className="mb-8">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <h1 className="text-3xl md:text-4xl font-bold text-brand-dark mb-2">Curriculum Management</h1>
-                            <p className="text-gray-600">Manage course curriculum and content</p>
-                        </div>
+                <div className="mb-4">
+                    <div className="flex items-center justify-end">
                         <button
                             onClick={() => setShowCreateModal(true)}
                             disabled={getAvailableCourses().length === 0}

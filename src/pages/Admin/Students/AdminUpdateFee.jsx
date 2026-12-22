@@ -86,14 +86,6 @@ const AdminUpdateFee = () => {
   return (
     <AdminLayout>
       <div className="w-full">
-        {/* Header */}
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: '#2b2520' }}>
-            💰 Fee Management
-          </h2>
-          <p className="text-sm text-gray-600 mb-4">Manage student upfront payments and track balances</p>
-        </div>
-
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {/* Total Students */}

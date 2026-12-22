@@ -164,8 +164,7 @@ export default function AdminAssignments() {
     return (
         <AdminLayout>
             <div className="w-full">
-                <div className="mb-4 flex items-center justify-between">
-                    <h2 className="text-2xl font-bold">Allotment</h2>
+                <div className="mb-4 flex items-center justify-end">
                     <div>
                         <button onClick={fetchData} className="px-4 py-2 rounded bg-blue-500 text-white cursor-pointer">Refresh</button>
                     </div>

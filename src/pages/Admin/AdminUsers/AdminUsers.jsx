@@ -209,11 +209,7 @@ export default function AdminUsers() {
   return (
     <AdminLayout>
       <div className="p-6">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
-          <div>
-            <h2 className="text-2xl font-bold" style={{ color: DARK }}>Admin Users</h2>
-            <p className="text-gray-600">Manage who can sign in to this admin panel</p>
-          </div>
+        <div className="flex justify-end mb-4">
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => openModal('self')}

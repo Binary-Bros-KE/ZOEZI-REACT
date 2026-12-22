@@ -382,7 +382,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1.5rem 2rem 1.5rem 2.5rem;
+  padding: 0.85rem 2rem 0.85rem 2.5rem;
   background-color: #ffffff;
   border-bottom: 1px solid var(--admin-border);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -395,10 +395,25 @@
   min-width: 0;
 }
 
+.admin-page-heading {
+  min-width: 0;
+}
+
 .admin-header h1 {
   margin: 0;
-  font-size: 1.8rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--admin-primary);
+}
+
+.admin-page-heading p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: #6b6560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mobile-menu-btn {
@@ -420,7 +435,7 @@
 .admin-body {
   flex: 1;
   overflow-y: auto;
-  padding: 2rem 2rem 2rem 2.5rem;
+  padding: 1.25rem 2rem 2rem 2.5rem;
 }
 
 /* ===== RESPONSIVE: sidebar becomes a slide-in drawer ===== */

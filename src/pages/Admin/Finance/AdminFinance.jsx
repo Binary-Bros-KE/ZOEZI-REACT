@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaMoneyBillWave, FaUsers, FaChalkboardTeacher, FaWallet, FaExchangeAlt, FaSearch, FaFilter } from 'react-icons/fa';
+import { FaUsers, FaChalkboardTeacher, FaWallet, FaExchangeAlt, FaSearch, FaFilter } from 'react-icons/fa';
 import { IoIosArrowForward } from 'react-icons/io';
 import toast from 'react-hot-toast';
 import AdminLayout from '../AdminLayout/AdminLayout';
@@ -260,16 +260,6 @@ export default function AdminFinance() {
     return (
         <AdminLayout>
             <div className="w-full space-y-6">
-                {/* Header */}
-                <div className="mb-6">
-                    <h2 className="text-2xl font-bold mb-2 flex items-center gap-2 text-brand-dark">
-                        <FaMoneyBillWave /> Finance & Tutor Settlements
-                    </h2>
-                    <p className="text-sm text-secondary">
-                        Manage tutor payments and track financial metrics
-                    </p>
-                </div>
-
                 {/* Financial Overview Stats */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">

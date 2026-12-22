@@ -7,7 +7,6 @@ import { FaWhatsapp } from 'react-icons/fa';
 import AdminLayout from '../AdminLayout/AdminLayout';
 import { LuScanEye } from 'react-icons/lu';
 import { GiGraduateCap } from 'react-icons/gi';
-import { PiStudentBold } from 'react-icons/pi';
 
 const API_BASE_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -199,16 +198,6 @@ export default function AdminStudents() {
   return (
     <AdminLayout>
       <div className="w-full">
-        {/* Header */}
-        <div className="mb-6 flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-bold mb-2 flex items-center gap-2" style={{ color: '#2b2520' }}>
-              <PiStudentBold /> Students
-            </h2>
-            <p className="text-sm text-gray-600">Manage student records and graduate students</p>
-          </div>
-        </div>
-
         {/* Search & Filter Section */}
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
           <form onSubmit={handleSearch} className="flex flex-wrap gap-3">

@@ -49,14 +49,6 @@ export default function AdminDashboard() {
   return (
     <AdminLayout>
       <div className="w-full">
-        {/* Header */}
-        <div className="mb-6">
-          <h2 className="text-3xl font-bold" style={{ color: '#2b2520' }}>
-            📊 Dashboard
-          </h2>
-          <p className="text-gray-600 mt-1">Welcome back! Here's your school's overview.</p>
-        </div>
-
         {/* Key Metrics - Top Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           {/* Applications Card */}

@@ -404,14 +404,6 @@ export default function AdminCourses() {
   return (
     <AdminLayout>
       <div className="w-full">
-        {/* Header */}
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold mb-2 flex items-center gap-2 text-brand-dark">
-            <FaBook /> Courses Management
-          </h2>
-          <p className="text-sm text-secondary">Create and manage courses for your e-learning platform</p>
-        </div>
-
         {/* Actions Section */}
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
           <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">

@@ -150,14 +150,6 @@ export default function ElearningUsers() {
   return (
     <AdminLayout>
       <div className="w-full">
-        {/* Header */}
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: '#2b2520' }}>
-            🎓 E-Learning Users Management
-          </h2>
-          <p className="text-sm text-gray-600">Manage and monitor all e-learning platform users</p>
-        </div>
-
         {/* Stats Summary */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-white rounded-xl shadow-lg p-4">

@@ -92,14 +92,6 @@ export default function AdminAlumni() {
   return (
     <AdminLayout>
       <div className="w-full">
-        {/* Header */}
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: '#2b2520' }}>
-            🎓 Alumni Directory
-          </h2>
-          <p className="text-sm text-gray-600">View graduated students and their academic records</p>
-        </div>
-
         {/* Search Section */}
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
           <form onSubmit={handleSearch} className="flex gap-3">

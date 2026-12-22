@@ -271,14 +271,6 @@ export default function AdminApplications() {
   return (
     <AdminLayout>
       <div className="admin-applications">
-        <div className="page-header flex flex-col gap-4 mb-4">
-          <div>
-            <h2>Application Management</h2>
-            <p className="subtitle">Manage and review student applications</p>
-          </div>
-        </div>
-
-
         {/* Stats Section */}
         <div className="grid grid-cols-5 gap-4">
           <div className="stat-card">

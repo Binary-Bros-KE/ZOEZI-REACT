@@ -243,15 +243,6 @@ export default function AdminAdmissions() {
       <div style={{ minHeight: "100vh" }}>
         <div style={{ margin: "0 auto", padding: "0 1rem" }}>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div style={{ marginBottom: "2rem" }}>
-              <h2 style={{ color: "#2b2520", fontSize: "2.5rem", fontWeight: "700", marginBottom: "0.5rem" }}>
-                Manual Student Admissions
-              </h2>
-              <p style={{ color: "#666", fontSize: "1rem" }}>
-                Fill in all required information to create a new student record in the system
-              </p>
-            </div>
-
             <form onSubmit={handleSubmit} style={{ background: "#fff", padding: "2.5rem", borderRadius: "12px", boxShadow: "0 4px 20px rgba(0, 0, 0, 0.08)" }}>
               {/* Personal Information */}
               <div style={{ marginBottom: "2.5rem" }}>

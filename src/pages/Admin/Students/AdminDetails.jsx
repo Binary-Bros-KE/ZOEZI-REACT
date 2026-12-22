@@ -413,14 +413,6 @@ export default function AdminDetails() {
     return (
         <AdminLayout>
             <div className="w-full">
-                {/* Header */}
-                <div className="mb-6">
-                    <h2 className="text-2xl font-bold mb-2" style={{ color: '#2b2520' }}>
-                        📋 Manage {dataType === 'students' ? 'Students' : 'Alumni'}
-                    </h2>
-                    <p className="text-sm text-gray-600">View and edit student/alumni information</p>
-                </div>
-
                 {/* Controls */}
                 <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">

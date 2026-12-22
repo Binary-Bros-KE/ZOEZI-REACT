@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaChalkboardTeacher, FaPlus, FaEdit, FaTrash, FaSearch, FaImage } from 'react-icons/fa';
+import { FaPlus, FaEdit, FaTrash, FaSearch, FaImage } from 'react-icons/fa';
 import { IoMdClose } from 'react-icons/io';
 import toast from 'react-hot-toast';
 import AdminLayout from '../AdminLayout/AdminLayout';
@@ -219,14 +219,6 @@ export default function AdminTutors() {
   return (
     <AdminLayout>
       <div className="w-full">
-        {/* Header */}
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold mb-2 flex items-center gap-2 text-brand-dark">
-            <FaChalkboardTeacher /> Tutors Management
-          </h2>
-          <p className="text-sm text-secondary">Manage tutors, their profiles, and course assignments</p>
-        </div>
-
         {/* Actions Section */}
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
           <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
