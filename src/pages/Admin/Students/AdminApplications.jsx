@@ -2,6 +2,8 @@ import { useEffect, useState } from "react"
 import AdminLayout from "../AdminLayout/AdminLayout"
 import ApplicationDetailModal from "../components/ApplicationDetailModal"
 import AcceptModal from "../components/AcceptModal"
+import WhatsAppNotifyModal from "../components/WhatsAppNotifyModal"
+import { FaWhatsapp } from "react-icons/fa";
 import { TbScanEye } from "react-icons/tb";
 import "./AdminApplications.css"
 import { FaRegCheckCircle } from "react-icons/fa";
@@ -43,6 +45,7 @@ export default function AdminApplications() {
   const [ackAmount, setAckAmount] = useState('')
   const [ackPayBy, setAckPayBy] = useState('')
   const [ackSending, setAckSending] = useState(false)
+  const [whatsAppApp, setWhatsAppApp] = useState(null)
 
   // Filters
   const [filters, setFilters] = useState({
@@ -444,6 +447,14 @@ export default function AdminApplications() {
                             <MdOutlineMarkEmailRead />
                           </button>
                         )}
+                        <button
+                          className="btn-whatsapp"
+                          onClick={() => setWhatsAppApp(app)}
+                          title="Send WhatsApp Message"
+                          style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#25D366" }}
+                        >
+                          <FaWhatsapp />
+                        </button>
                         {app.status === "acknowledged" && (
                           <button
                             className="btn-admit"
@@ -487,6 +498,11 @@ export default function AdminApplications() {
         applicationNumber={acceptingAppNumber}
         onClose={() => setAcceptModalOpen(false)}
         onAccepted={() => fetchApplications()}
+      />
+      <WhatsAppNotifyModal
+        person={whatsAppApp}
+        defaultType={whatsAppApp?.status === "pending" ? "acknowledgement" : whatsAppApp?.status === "acknowledged" ? "depositReminder" : "custom"}
+        onClose={() => setWhatsAppApp(null)}
       />
 
       {/* Acknowledge Application Modal */}

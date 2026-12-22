@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { FaUsers, FaGraduationCap } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 import { StudentDetailModal } from '../components/StudentDetailModal';
+import WhatsAppNotifyModal from '../components/WhatsAppNotifyModal';
+import { FaWhatsapp } from 'react-icons/fa';
 import AdminLayout from '../AdminLayout/AdminLayout';
 import { LuScanEye } from 'react-icons/lu';
 import { GiGraduateCap } from 'react-icons/gi';
@@ -24,6 +26,7 @@ export default function AdminStudents() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [branchFilter, setBranchFilter] = useState('');
+  const [whatsAppStudent, setWhatsAppStudent] = useState(null);
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [graduateModalOpen, setGraduateModalOpen] = useState(false);
@@ -353,6 +356,14 @@ export default function AdminStudents() {
                                 View
                               </button>
                               <button
+                                onClick={() => setWhatsAppStudent(student)}
+                                className="px-3 py-1 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1 text-[#1da851] border-2 border-[#25D366]/50"
+                                title="Send WhatsApp Message"
+                              >
+                                <FaWhatsapp />
+                                WhatsApp
+                              </button>
+                              <button
                                 onClick={() => handleGraduateClick(student)}
                                 disabled={!feeComplete}
                                 className="px-3 py-1 rounded-lg text-sm font-semibold text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
@@ -414,6 +425,12 @@ export default function AdminStudents() {
           student={selectedStudent}
           isOpen={detailModalOpen}
           onClose={() => setDetailModalOpen(false)}
+        />
+
+        <WhatsAppNotifyModal
+          person={whatsAppStudent}
+          defaultType="feeUpdate"
+          onClose={() => setWhatsAppStudent(null)}
         />
 
         {/* Graduate Modal */}
