@@ -211,7 +211,7 @@ export default function AdminLayout({ children }) {
               {MENU.map((section) => (
                 <div key={section.category} className="nav-section">
                   <div className="nav-category">{section.category}</div>
-                  <div className={`nav-group ${section.items.length > 1 ? "tree" : ""}`}>
+                  <div className="nav-group tree">
                     {section.items.map((item) => (
                       <button
                         key={item.path}
